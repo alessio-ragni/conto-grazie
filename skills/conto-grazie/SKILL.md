@@ -1,6 +1,6 @@
 ---
-name: claude-conto
-description: Il Conto, Grazie! — your year with Claude Code, served as an Italian restaurant bill. Counts your prompts, sessions, habits and the code you shipped with Claude (from local files and git, nothing uploaded), writes a funny personal story about it, and opens an animated recap in the browser that ends with the bill — what the work would have cost if people had built it. Use when the user types /claude-conto or asks for "il conto", "my Claude Code year", "my year in review", "Claude Code wrapped", "give me the bill".
+name: conto-grazie
+description: Il Conto, Grazie! — your year with Claude Code, served as an Italian restaurant bill. Counts your prompts, sessions, habits and the code you shipped with Claude (from local files and git, nothing uploaded), writes a funny personal story about it, and opens an animated recap in the browser that ends with the bill — what the work would have cost if people had built it. Use when the user types /conto-grazie or asks for "il conto", "my Claude Code year", "my year in review", "Claude Code wrapped", "give me the bill".
 ---
 
 # Il Conto, Grazie!
@@ -24,7 +24,7 @@ node "<skill dir>/bin/collect.mjs" --plan <plan>
 It reads `~/.claude/history.jsonl`, the transcripts in `~/.claude/projects`, `~/.claude/stats-cache.json`
 and the git history of every project the user worked in. It takes from a few seconds to a couple of
 minutes on big histories — tell the user it is "counting the dishes". It prints the output folder
-(default `~/.claude-conto/<year>/`) and writes there:
+(default `~/.conto-grazie/<year>/`) and writes there:
 
 - `stats.json` — all the numbers. Never change them.
 - `prompts-sample.json` — about 200 of the user's own prompts. Read them; never send them anywhere,
@@ -98,4 +98,4 @@ what to fix if it fails — fix it and run it again. Then it writes `index.html`
 - The bill is open in the browser (give the path to `index.html`); arrows or the keyboard move between courses.
 - Everything stayed on this computer. The last course has one image that is safe to post (numbers only,
   no project names, no quotes) and a LinkedIn post ready to copy.
-- Running `/claude-conto` again rewrites the story, and it can come out different.
+- Running `/conto-grazie` again rewrites the story, and it can come out different.

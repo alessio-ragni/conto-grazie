@@ -15,9 +15,9 @@ work would have cost if people had built it, against what Claude cost.
 In Claude Code:
 
 ```
-/plugin marketplace add alessio-ragni/claude-conto
-/plugin install claude-conto@claude-conto
-/claude-conto
+/plugin marketplace add alessio-ragni/conto-grazie
+/plugin install conto-grazie@conto-grazie
+/conto-grazie
 ```
 
 ## What it reads, what it sends
@@ -39,7 +39,7 @@ and generated files excluded; every commit counted once and for at most 1,500 li
 are releases, squashes or imports) ÷ 100 lines a day = developer-days × a freelancer
 and an agency day rate. Claude's side is your tokens at API list prices, and your plan if you tell it.
 100 lines a day is generous to humans: averaged over a project, Brooks says about 10 and Capers Jones
-16 to 37. It's a game, not an invoice. All assumptions are in [`skills/claude-conto/config/`](skills/claude-conto/config) — open a pull request if you
+16 to 37. It's a game, not an invoice. All assumptions are in [`skills/conto-grazie/config/`](skills/conto-grazie/config) — open a pull request if you
 think they're wrong.
 
 ## Credits

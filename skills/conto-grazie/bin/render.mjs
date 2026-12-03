@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Il Conto, Grazie! — step 3: check the story Claude wrote, pour it into the template, open the bill.
 //
-//   node render.mjs [--dir ~/.claude-conto/2026] [--no-open]
+//   node render.mjs [--dir ~/.conto-grazie/2026] [--no-open]
 //
 // Reads <dir>/stats.json and <dir>/story.json, writes <dir>/index.html. Nothing is sent anywhere:
 // the page only loads its fonts and illustrations.
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const arg = (f, d) => { const i = process.argv.indexOf(f); return i === -1 ? d : process.argv[i + 1]; };
-const DIR = arg('--dir', join(homedir(), '.claude-conto', String(new Date().getFullYear())));
+const DIR = arg('--dir', join(homedir(), '.conto-grazie', String(new Date().getFullYear())));
 const SITE = process.env.IL_CONTO_SITE || 'https://alessioragni.com';
 const ASSETS = process.env.IL_CONTO_ASSETS || `${SITE}/il-conto/img`;
 

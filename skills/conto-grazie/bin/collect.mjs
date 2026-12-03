@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Il Conto — step 1: count everything, no AI, nothing leaves the machine.
 //
-//   node collect.mjs [--year 2026] [--plan max20x] [--scan ~/code] [--out ~/.claude-conto/2026]
+//   node collect.mjs [--year 2026] [--plan max20x] [--scan ~/code] [--out ~/.conto-grazie/2026]
 //
 // Sources, all local:
 //   ~/.claude/history.jsonl         every prompt you typed, all year (project, session, time)
@@ -25,7 +25,7 @@ const YEAR = Number(arg('--year', new Date().getFullYear()));
 const PLAN = arg('--plan', null);
 const SCAN = arg('--scan', null);
 const CLAUDE = process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude');
-const OUT = arg('--out', join(homedir(), '.claude-conto', String(YEAR)));
+const OUT = arg('--out', join(homedir(), '.conto-grazie', String(YEAR)));
 const RATES = JSON.parse(readFileSync(join(HERE, '../config/rates.json'), 'utf8'));
 const PRICES = JSON.parse(readFileSync(join(HERE, '../config/api-prices.json'), 'utf8'));
 const log = (...a) => process.stderr.write(a.join(' ') + '\n');
