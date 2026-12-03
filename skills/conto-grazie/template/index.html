@@ -303,9 +303,9 @@ const slides = [
      <div class="ln"><span>÷ ${B.method.linesPerDeveloperDay} lines a day</span><span>${fmt(B.developerDays)} days</span></div><hr>
      <div class="ln strike"><span>Freelancer @ ${eur(B.method.freelancerDayRateEUR)}/day</span><span>${eur(B.freelancerEUR)}</span></div>
      <div class="ln strike"><span>Agency @ ${eur(B.method.agencyDayRateEUR)}/day</span><span>${eur(B.agencyEUR)}</span></div>
-     <div class="ln"><span>Claude at API prices</span><span>${eur(B.claudeApiEUR)}</span></div><hr>
+     <div class="ln"><span>Claude at API prices${B.api?.estimatedEUR ? ' <em>(estimated)</em>' : ''}</span><span>${eur(B.claudeApiEUR)}</span></div><hr>
      <div class="ln tot"><span>${B.planEUR != null ? 'You paid' : 'Claude (API)'}</span><span>${eur(paid)}</span></div>
-     <div class="small">Lines: ${esc(B.method.netLinesRule)}. ${esc(B.method.source)} Rates: ${esc(B.method.dayRateSource)} API prices as of ${esc(B.method.apiPricesAsOf)}. It's a game, not an invoice. Coperto not included.</div>
+     <div class="small">Lines: ${esc(B.method.netLinesRule)}. ${esc(B.method.source)} Rates: ${esc(B.method.dayRateSource)} API prices as of ${esc(B.method.apiPricesAsOf)}.${B.api?.estimatedEUR ? ` No token data from ${esc(B.api.uncoveredFrom)} to ${esc(B.api.uncoveredTo)}: those ${fmt(B.api.uncoveredPrompts)} prompts are priced at your own average of €${(B.api.perPromptEUR||0).toFixed(2)} a prompt (${eur(B.api.measuredEUR)} measured + ${eur(B.api.estimatedEUR)} estimated).` : ''} It's a game, not an invoice. Coperto not included.</div>
    </div></div></div>`},
  { id:'grazie', html:`
    <div class="slide t-red"><div class="share"><div class="txt wide">

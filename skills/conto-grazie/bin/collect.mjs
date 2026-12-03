@@ -281,6 +281,19 @@ for (const [m, t] of Object.entries(tokensByModel)) {
   const n = t.input + t.output + t.cacheWrite + t.cacheRead; tokensTotal += n;
   models[m] = { tokens: n, output: t.output, apiUSD: Math.round(usd) };
 }
+// Days with prompts but no token data at all (Claude Code keeps transcripts ~30 days; stats-cache stops when it
+// stops) would otherwise cost zero. Estimate them at the user's own average API cost per prompt on covered days.
+const inRange = (k, from, to) => from && to && k >= from && k <= to;
+const tFrom = T.firstMs ? dayKey(T.firstMs) : null, tTo = T.lastMs ? dayKey(T.lastMs) : null;
+let coveredPrompts = 0; const uncoveredDays = [];
+for (const [k, n] of Object.entries(days)) {
+  if (inRange(k, tFrom, tTo) || inRange(k, cacheRange?.from, cacheRange?.to)) coveredPrompts += n;
+  else if (n > 0) uncoveredDays.push([k, n]);
+}
+uncoveredDays.sort();
+const uncoveredPrompts = uncoveredDays.reduce((a, [, n]) => a + n, 0);
+const perPromptUSD = coveredPrompts > 0 ? apiUSD / coveredPrompts : 0;
+const estimatedUSD = perPromptUSD * uncoveredPrompts;
 const topModel = Object.entries(models).sort((a, b) => b[1].tokens - a[1].tokens)[0]?.[0] || null;
 
 const firstMs = Math.min(H.firstMs ?? Infinity, T.firstMs ?? Infinity);
@@ -358,7 +371,11 @@ const stats = {
     developerDays: devDays,
     freelancerEUR: devDays * RATES.freelancerDayRateEUR,
     agencyEUR: devDays * RATES.agencyDayRateEUR,
-    claudeApiEUR: eur(apiUSD),
+    claudeApiEUR: eur(apiUSD + estimatedUSD),
+    api: {
+      measuredEUR: eur(apiUSD), estimatedEUR: eur(estimatedUSD), perPromptEUR: Math.round(perPromptUSD * RATES.usdToEur * 100) / 100,
+      uncoveredPrompts, uncoveredFrom: uncoveredDays[0]?.[0] || null, uncoveredTo: uncoveredDays.at(-1)?.[0] || null,
+    },
     plan: PLAN, planEUR: planUSD != null ? eur(planUSD) : null,
   },
 };
