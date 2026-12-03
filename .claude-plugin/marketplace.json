@@ -1,0 +1,15 @@
+{
+  "name": "claude-conto",
+  "description": "Il Conto, Grazie! \u2014 your year with Claude Code, served as an Italian restaurant bill.",
+  "owner": {
+    "name": "Alessio Ragni",
+    "url": "https://alessioragni.com"
+  },
+  "plugins": [
+    {
+      "name": "claude-conto",
+      "source": "./",
+      "description": "Your year with Claude Code, served as an Italian restaurant bill."
+    }
+  ]
+}

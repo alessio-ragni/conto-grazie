@@ -1,0 +1,19 @@
+{
+  "name": "claude-conto",
+  "version": "0.1.0",
+  "description": "Il Conto, Grazie! \u2014 your year with Claude Code, served as an Italian restaurant bill. Local, free, runs on your own subscription.",
+  "author": {
+    "name": "Alessio Ragni",
+    "url": "https://alessioragni.com"
+  },
+  "homepage": "https://alessioragni.com/cc",
+  "repository": "https://github.com/alessio-ragni/claude-conto",
+  "license": "MIT",
+  "keywords": [
+    "year-in-review",
+    "wrapped",
+    "stats",
+    "fun"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}
