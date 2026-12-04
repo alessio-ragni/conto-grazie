@@ -42,6 +42,11 @@ and an agency day rate. Claude's side is your tokens at API list prices, and you
 16 to 37. It's a game, not an invoice. All assumptions are in [`skills/conto-grazie/config/`](skills/conto-grazie/config) — open a pull request if you
 think they're wrong.
 
+«How you talk to Claude» counts please, thanks, no, wait, why and again in ten languages: English, Italian,
+Spanish, French, German, Portuguese, Dutch, Polish, Japanese and Korean. The words are in
+[`config/words.json`](skills/conto-grazie/config/words.json); `node skills/conto-grazie/bin/test-words.mjs`
+checks them. Missing your language? Add a line and open a pull request.
+
 ## Credits
 
 Made by [Alessio Ragni](https://alessioragni.com/cc). Inspired by Spotify Wrapped (2016, born as

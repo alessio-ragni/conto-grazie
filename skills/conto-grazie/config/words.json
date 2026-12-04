@@ -1,0 +1,287 @@
+{
+  "_doc": "Words counted on the «How you talk to Claude» slide, per category and language (10 languages). Each term is a lowercase regex fragment; accents are ignored on both sides, so «perche» also matches «perché». Latin-script terms match whole words only; Japanese and Korean terms match anywhere. Categories in startOnly count only when the prompt starts with the term. Terms in questionOnly count only when the prompt asks something (has a question mark): Italian «perché» means both «why» and «because».",
+  "languages": [
+    "en",
+    "it",
+    "es",
+    "fr",
+    "de",
+    "pt",
+    "nl",
+    "pl",
+    "ja",
+    "ko"
+  ],
+  "startOnly": [
+    "no"
+  ],
+  "questionOnly": [
+    "perche"
+  ],
+  "categories": {
+    "please": {
+      "en": [
+        "please",
+        "pls",
+        "plz"
+      ],
+      "it": [
+        "per favore",
+        "perfavore",
+        "per piacere",
+        "x favore"
+      ],
+      "es": [
+        "por favor",
+        "porfa"
+      ],
+      "fr": [
+        "s'il te plait",
+        "s'il vous plait",
+        "stp",
+        "svp"
+      ],
+      "de": [
+        "bitte"
+      ],
+      "pt": [
+        "por favor",
+        "pfv"
+      ],
+      "nl": [
+        "alsjeblieft",
+        "alstublieft"
+      ],
+      "pl": [
+        "prosze"
+      ],
+      "ja": [
+        "お願い",
+        "おねがい",
+        "ください"
+      ],
+      "ko": [
+        "부탁",
+        "제발",
+        "주세요"
+      ]
+    },
+    "thanks": {
+      "en": [
+        "thanks",
+        "thank you",
+        "thx"
+      ],
+      "it": [
+        "grazie"
+      ],
+      "es": [
+        "gracias"
+      ],
+      "fr": [
+        "merci"
+      ],
+      "de": [
+        "danke",
+        "dankeschon",
+        "vielen dank"
+      ],
+      "pt": [
+        "obrigad[oa]",
+        "valeu"
+      ],
+      "nl": [
+        "bedankt",
+        "dank je",
+        "dank u"
+      ],
+      "pl": [
+        "dzieki",
+        "dziekuje"
+      ],
+      "ja": [
+        "ありがとう",
+        "感謝"
+      ],
+      "ko": [
+        "감사",
+        "고마워",
+        "고맙"
+      ]
+    },
+    "no": {
+      "en": [
+        "no+",
+        "nope",
+        "nah"
+      ],
+      "it": [
+        "non"
+      ],
+      "es": [],
+      "fr": [
+        "non"
+      ],
+      "de": [
+        "nein",
+        "nee"
+      ],
+      "pt": [
+        "nao"
+      ],
+      "nl": [
+        "nee"
+      ],
+      "pl": [
+        "nie"
+      ],
+      "ja": [
+        "いいえ",
+        "違う",
+        "ちがう"
+      ],
+      "ko": [
+        "아니"
+      ]
+    },
+    "wait": {
+      "en": [
+        "wait",
+        "hold on",
+        "stop"
+      ],
+      "it": [
+        "aspetta",
+        "fermati",
+        "ferma"
+      ],
+      "es": [
+        "espera",
+        "detente"
+      ],
+      "fr": [
+        "attends",
+        "attendez"
+      ],
+      "de": [
+        "warte",
+        "moment mal",
+        "stopp"
+      ],
+      "pt": [
+        "espera",
+        "espere"
+      ],
+      "nl": [
+        "wacht"
+      ],
+      "pl": [
+        "czekaj",
+        "poczekaj"
+      ],
+      "ja": [
+        "待って",
+        "まって",
+        "ストップ"
+      ],
+      "ko": [
+        "잠깐",
+        "기다려",
+        "멈춰"
+      ]
+    },
+    "why": {
+      "en": [
+        "why"
+      ],
+      "it": [
+        "perche"
+      ],
+      "es": [
+        "por que"
+      ],
+      "fr": [
+        "pourquoi"
+      ],
+      "de": [
+        "warum",
+        "wieso",
+        "weshalb"
+      ],
+      "pt": [
+        "por que"
+      ],
+      "nl": [
+        "waarom"
+      ],
+      "pl": [
+        "dlaczego",
+        "czemu"
+      ],
+      "ja": [
+        "なぜ",
+        "なんで",
+        "どうして"
+      ],
+      "ko": [
+        "왜"
+      ]
+    },
+    "again": {
+      "en": [
+        "again",
+        "still",
+        "retry",
+        "once more"
+      ],
+      "it": [
+        "ancora",
+        "di nuovo",
+        "riprova",
+        "rifai"
+      ],
+      "es": [
+        "otra vez",
+        "de nuevo",
+        "todavia",
+        "reintenta"
+      ],
+      "fr": [
+        "encore",
+        "a nouveau",
+        "de nouveau",
+        "reessaie"
+      ],
+      "de": [
+        "nochmal",
+        "noch einmal",
+        "wieder",
+        "immer noch"
+      ],
+      "pt": [
+        "de novo",
+        "outra vez",
+        "ainda"
+      ],
+      "nl": [
+        "opnieuw",
+        "nog een keer",
+        "nog steeds"
+      ],
+      "pl": [
+        "znowu",
+        "ponownie",
+        "jeszcze raz",
+        "nadal"
+      ],
+      "ja": [
+        "もう一度",
+        "再度",
+        "やり直"
+      ],
+      "ko": [
+        "다시"
+      ]
+    }
+  }
+}

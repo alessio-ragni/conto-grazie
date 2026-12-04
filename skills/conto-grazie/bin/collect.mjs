@@ -18,6 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join, dirname, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { wordsIn, isShouting } from './words.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const arg = (f, d) => { const i = process.argv.indexOf(f); return i === -1 ? d : process.argv[i + 1]; };
@@ -47,11 +48,6 @@ const H = {
   slash: {}, words: { please: 0, thanks: 0, no: 0, wait: 0, why: 0, again: 0, shouting: 0, questions: 0 },
   chars: 0, longest: 0, firstMs: null, lastMs: null, texts: [],
 };
-const WORD = {
-  please: /\b(please|pls|per favore|perfavore)\b/i, thanks: /\b(thanks|thank you|thx|grazie)\b/i,
-  no: /^(no+|nope|non|nein)\b/i, wait: /\b(wait|aspetta|hold on|stop)\b/i, why: /\b(why|perch[eé])\b/i,
-  again: /\b(again|still|ancora|di nuovo|riprova|retry|try again)\b/i,
-};
 const historyFile = join(CLAUDE, 'history.jsonl');
 if (existsSync(historyFile)) {
   for await (const l of lines(historyFile)) {
@@ -68,9 +64,9 @@ if (existsSync(historyFile)) {
     H.firstMs = Math.min(H.firstMs ?? ms, ms); H.lastMs = Math.max(H.lastMs ?? ms, ms);
     if (text.startsWith('/')) { inc(H.slash, text.split(/\s/)[0]); continue; }
     H.chars += text.length; H.longest = Math.max(H.longest, text.length);
-    for (const [k, re] of Object.entries(WORD)) if (re.test(text)) H.words[k]++;
-    if (text.length > 12 && text === text.toUpperCase() && /[A-Z]/.test(text)) H.words.shouting++;
-    if (text.endsWith('?')) H.words.questions++;
+    for (const k of wordsIn(text)) H.words[k]++;
+    if (isShouting(text)) H.words.shouting++;
+    if (/[?？]$/.test(text)) H.words.questions++;
     H.texts.push({ ms, text, project: d.project ? basename(d.project) : null });
   }
 } else log('no history.jsonl found — prompts will come from transcripts only');
